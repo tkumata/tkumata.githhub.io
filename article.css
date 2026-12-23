@@ -256,3 +256,17 @@ footer {
     font-size: .84rem;
   }
 }
+
+.flow {
+  padding: 1.25rem;
+  background: #f1f7ff;
+  border-radius: 8px;
+  list-style: none;
+  text-align: center;
+}
+
+.flow li + li::before {
+  display: block;
+  content: "↓" / "";
+  color: var(--link);
+}

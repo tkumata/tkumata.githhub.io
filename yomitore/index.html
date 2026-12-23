@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="yomitore（読トレ）で河川の水質報告を要約し、AI の指摘を手がかりに原文を読み返すまでを、実際の画面とともに紹介します。">
+  <title>AI と一緒に日本語の読解力を鍛える | yomitore（読トレ）</title>
+  <link rel="stylesheet" href="../article.css">
+</head>
+
+<body>
+  <header>
+    <nav class="wrap projects" aria-label="関連リンク">
+      <a href="../index.html">活用事例集</a>
+      <span aria-hidden="true">/</span>
+      <a href="https://github.com/tkumata/yomitore">yomitore（読トレ）</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <p class="category">学習ツールの活用事例</p>
+      <h1>AI と一緒に日本語の読解力を鍛える</h1>
+      <ul class="tags">
+        <li>#読解力</li>
+        <li>#生成AI</li>
+        <li>#TypeSafe AI</li>
+      </ul>
+
+      <p>「最後まで読んだが、他人にうまく説明できない。」</p>
+      <p>例えば、川の水質を調べた報告書。測定した場所や数値は覚えていても、その結果から何が言えるのか、自分の言葉で説明できるでしょうか。</p>
+      <p>yomitore（読トレ）は、ターミナルで日本語の読解を練習するアプリです。今回は、AI が作った水質報告を例にして、要約と原文を見比べてみましょう。</p>
+
+      <nav class="toc" aria-label="記事の目次">
+        <strong>目次</strong>
+        <a href="#overview">読解トレーニングの流れ</a>
+        <a href="#settings">1. 興味のある分野を選ぶ</a>
+        <a href="#summary">2. 文章を読んで要約する</a>
+        <a href="#feedback">3. AI に理解度を評価してもらう</a>
+        <a href="#evaluation">4. AI は何を評価しているのか</a>
+        <a href="#report">5. 練習を続ける</a>
+        <a href="#setup">自分で試す</a>
+      </nav>
+
+      <section id="overview">
+        <h2>読解トレーニングの流れ</h2>
+        <ol class="flow" role="list">
+          <li><strong>Groq</strong> が練習用の文章を作る</li>
+          <li><strong>自分</strong> で文章を読んで要約する</li>
+          <li><strong>TypeSafe AI の Jev</strong> が理解度を評価する</li>
+          <li><strong>yomitore</strong> が得点と合否を決める</li>
+          <li><strong>Groq</strong> が読み返す箇所を示す</li>
+          <li><strong>自分</strong> の要約と原文を見比べる</li>
+        </ol>
+      </section>
+
+      <section id="settings">
+        <h2>1. 興味のある分野を選ぶ</h2>
+        <p>タイトル画面で <code>s</code> キーを押すと、カテゴリを選べます。今回は「自治体文書風」だけにチェックを入れ、<code>Save</code>
+          を選びます。複数選ぶと、出題のたびにその中から一つが選ばれます。</p>
+        <p>文章の長さは400字、720字、1440字、2880字の4段階です。まずは矢印キーで400字を選び、<code>Enter</code> を押します。</p>
+        <figure>
+          <a href="images/screenshot-01.png">
+            <img src="images/screenshot-01.png" width="2870" height="1752" alt="タイトル画面で400文字を選択した状態。原寸で開く">
+          </a>
+          <figcaption>文字数の選択画面。記事内の画像を選ぶと原寸で開きます。</figcaption>
+        </figure>
+      </section>
+
+      <section id="summary">
+        <h2>2. 文章を読んで要約する</h2>
+        <p>画面の左に原文、右に要約の入力欄があります。今回の報告書では、川の上流、中流、下流の3地点で水質を調べています。測定結果に続く一文に注目してください。</p>
+        <blockquote>
+          <strong>原文の結論</strong>
+          <p>これらの結果から、対象河川は現時点において基準値を満たす水質状態にあると評価できる。</p>
+        </blockquote>
+        <p>この川は、これからも水質基準を満たすと言えるでしょうか。<code>i</code> キーを押して、結論がどの時点に当てはまるかを意識しながら要約します。</p>
+        <figure>
+          <a href="images/screenshot-02.png">
+            <img src="images/screenshot-02.png" width="2870" height="1752" loading="lazy"
+              alt="左に河川の水質測定結果、右に測定方法と結果、結論をまとめた要約。原寸で開く">
+          </a>
+          <figcaption>河川の水質報告と要約。ここからの画面は、成績を保存しない診断モードの例です。</figcaption>
+        </figure>
+        <blockquote>
+          <strong>画面の要約から抜粋</strong>
+          <p>これらの結果から、対象河川は現時点で基準値を満たす水質と評価できる。</p>
+        </blockquote>
+        <p>要約にも「現時点で」が残っています。今回の測定でわかったのは、測定時の水質です。将来の水質までは、この報告から判断できません。</p>
+      </section>
+
+      <section id="feedback">
+        <h2>3. AI に理解度を評価してもらう</h2>
+        <p>入力中に <code>Ctrl+S</code> を押して要約を送ります。画面の例では、総合得点は<strong>89点、判定は「良好・合格」</strong>でした。</p>
+        <figure>
+          <a href="images/screenshot-03.png">
+            <img src="images/screenshot-03.png" width="2870" height="1752" loading="lazy"
+              alt="旧版の評価結果。89点で合格し、誤字や単位の表記などに3件の改善点が示されている。原寸で開く">
+          </a>
+          <figcaption>旧版の評価画面です。現行版の評価項目は次の章で紹介します。</figcaption>
+        </figure>
+        <p>最初の指摘は「採取店」を「採取点」に直すことです。<code>e</code> キーで結果を閉じて、測定場所を説明した部分を見比べます。</p>
+        <blockquote>
+          <p><strong>原文</strong>　採取点は上流部、中流部、下流部の計3点</p>
+          <p><strong>要約</strong>　採取店は上流部、中流部、下流部の計3点</p>
+        </blockquote>
+        <p>場所も数も合っています。「てん」の変換を間違えたのです。先ほどの「現時点で」と合わせて見直すと、結論は正しく読み取れていて、直すべき箇所は場所を表す漢字だとわかります。</p>
+      </section>
+
+      <section id="evaluation">
+        <h2>4. AI は何を評価しているのか</h2>
+        <p>現行版では、TypeSafe AI の Jev が要約から読み取れる理解を3つの観点で評価します。今回の報告書に当てはめると、次のような問いになります。</p>
+        <ul>
+          <li><strong>明示情報の理解</strong>　どこで、何を測ったか。</li>
+          <li><strong>全体の意味の理解</strong>　川の水質について、報告書はどう結論づけたか。</li>
+          <li><strong>関係・推論の理解</strong>　どの測定結果が結論の根拠になり、その結論はいつの水質に当てはまるか。</li>
+        </ul>
+        <p>Groq は、要約から確認できたこと、読み違いや確認できなかったことを示します。指摘を読んだら、根拠として挙がった原文の箇所に戻り、自分の言葉で説明し直してみましょう。</p>
+        <details>
+          <summary>得点と合否の決め方を見る</summary>
+          <p>Jev が各項目を0〜4点で評価します。yomitore が明示情報を35点、全体の意味を35点、関係・推論を30点満点に換算し、合計します。</p>
+          <p>Jev が見積もった重大な読み違いの確率が30%以下なら、80点以上で合格です。30%を超えて70%未満なら「要確認」、70%以上なら得点にかかわらず不合格です。</p>
+        </details>
+      </section>
+
+      <section id="report">
+        <h2>5. 練習を続ける</h2>
+        <p>評価画面で <code>n</code> キーを押すと次の問題に進みます。成績を残すには、タイトル画面で診断モードをオフにして練習します。</p>
+        <figure>
+          <a href="images/screenshot-04.png">
+            <img src="images/screenshot-04.png" width="2870" height="1752" loading="lazy"
+              alt="旧版のレポート。上にバッジとレベル2のバディ、左に日別のヒートマップ、右に週別の棒グラフ。原寸で開く">
+          </a>
+          <figcaption>旧版のレポート画面。表示期間は現行版と異なります。</figcaption>
+        </figure>
+        <p><code>r</code> キーでレポートを開きます。現行版では直近12か月のヒートマップと8週間の棒グラフを確認できます。ヒートマップで練習した日をクリックすると、その日の指摘を読み返せます。</p>
+        <p>連続正解数や累積正解数に応じてアワードのバッジが増えます。正解を重ねると、画面右上の猫のバディも成長します。</p>
+      </section>
+
+      <section id="setup">
+        <h2>自分で試す</h2>
+        <p><a href="https://github.com/tkumata/yomitore/releases">GitHub Releases</a> から環境に合うファイルをダウンロードして展開し、実行ファイル
+          <code>yomitore</code> を PATH の通ったディレクトリに置きます。
+        </p>
+        <p>ターミナルを120列 × 45行以上に広げます。同じターミナルで <a href="https://console.groq.com/keys">GroqCloud</a> と <a
+            href="https://docs.typesafe.ai/introduction">TypeSafe AI</a> の API キーをそれぞれ設定し、起動します。</p>
+        <pre><code>export GROQ_API_KEY="GroqCloud の API キー"
+export JEV_API_KEY="Jev の API キー"
+yomitore</code></pre>
+        <p>評価のために原文と要約が外部サービスに送信されます。要約に個人情報や機密情報を含めないでください。</p>
+        <p>操作に迷ったら <code>h</code> キーでヘルプを開けます。最初の一問では、まず「この文章がいちばん伝えたいことは何か」を一文で書いてみましょう。</p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <a href="../index.html">活用事例集に戻る</a> · <a href="https://github.com/tkumata/yomitore">GitHub で見る</a>
+  </footer>
+</body>
+
+</html>
