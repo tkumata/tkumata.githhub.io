@@ -2,222 +2,43 @@
 <html lang="ja">
 
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description"
-    content="GitHub の Issue に書いた一文から、gh-issues-triage と Orvex を使って Codex が仕様を整理し、実装と検証を進める流れを CSV 出力の例で紹介します。">
-  <title>GitHub の Issue に要望を書いてから、Codex が実装するまで | Orvex × gh-issues-triage</title>
-  <link rel="stylesheet" href="./style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>活用事例集 | tkumata.github.io</title>
+    <link rel="stylesheet" href="./style.css">
 </head>
 
 <body>
-  <header>
-    <nav class="wrap projects" aria-label="GitHub リポジトリ">
-      <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="#007aff" stroke-width="2.6"
-        aria-hidden="true">
-        <path d="M7 9v14m0-3c0-8 17-1 17-11" />
-        <circle cx="7" cy="6" r="4" />
-        <circle cx="7" cy="26" r="4" />
-        <circle cx="24" cy="6" r="4" />
-      </svg>
-      <a href="https://github.com/tkumata/AGENTS.md">Orvex</a>
-      <span>×</span>
-      <a href="https://github.com/tkumata/gh-issues-triage">gh-issues-triage</a>
-    </nav>
-  </header>
-
-  <main class="wrap">
-    <article>
-      <p class="category">開発ツールの活用事例</p>
-      <h1>GitHub の Issue に要望を書いてから、<br>Codex が実装するまで</h1>
-      <ul class="tags">
-        <li>#Codex</li>
-        <li>#GitHub Issues</li>
-        <li>#開発自動化</li>
-      </ul>
-
-      <p>「検索結果に表示された Issue だけを CSV に保存したいです。」</p>
-      <p>これは <a href="https://github.com/tkumata/gh-issues-triage/issues/86">gh-issues-triage の Issue #86</a>
-        に書かれた要望です。検索結果が画面に収まらないとき、CSV に保存するのは今見えている行だけでしょうか。それとも、スクロールすると見える行も含めるのでしょうか。</p>
-      <p>今回は、gh-issues-triage 自身の開発に <a href="https://github.com/tkumata/AGENTS.md">Orvex</a> と gh-issues-triage
-        を使いました。この一文から Codex が仕様をまとめ、実装してテストするまでを、実際の画面とともに紹介します。</p>
-
-      <nav class="toc" aria-label="記事の目次">
-        <strong>目次</strong>
-        <a href="#overview">開発の流れ</a>
-        <a href="#issue">1. GitHub に要望を登録する</a>
-        <a href="#workflow">2. Codex に次の Issue を選んでもらう</a>
-        <a href="#plan">3. 要望を仕様と実装計画にまとめる</a>
-        <a href="#implementation">4. 計画の承認から実装、検証まで</a>
-        <a href="#benefits">5. 何が便利になるのか</a>
-        <a href="#setup">自分のリポジトリで試す</a>
-      </nav>
-
-      <section id="overview">
-        <h2>開発の流れ</h2>
-        <p>開発者が Issue を登録し、Codex で Orvex のスキルを呼び出します。gh-issues-triage が選んだ Issue をもとに Codex が実装計画を作り、TypeSafe AI Jev
-          が計画を承認すると、同じセッションで実装に進みます。</p>
-        <figure>
-          <a href="images/orvex-architecture.png">
-            <img src="images/orvex-architecture.png" width="622" height="762"
-              alt="開発者が Orvex に依頼し、Issue の選定、文書化、計画の評価、実装、フックによる検証へ進む構成図。原寸で開く">
-          </a>
-          <figcaption>Orvex の開発フロー。図を選択すると原寸で開きます。</figcaption>
-        </figure>
-      </section>
-
-      <section id="issue">
-        <h2>1. GitHub に要望を登録する</h2>
-        <p>Issue は普段の言葉で書けます。今回の例では、何をどの形式で保存したいかを一文で伝えます。CSV にどの列を含めるかは、仕様を整理するときに決められます。</p>
-        <blockquote>
-          <strong><a href="https://github.com/tkumata/gh-issues-triage/issues/86">Issue #86　エクスポート機能の追加</a></strong>
-          <p>検索結果に表示された Issue だけを CSV に保存したいです。</p>
-        </blockquote>
-        <details>
-          <summary>補足　振る舞い駆動開発（BDD）に生かすには</summary>
-          <p>実際の Issue 本文は上の一文です。動作の具体例も共有したい場合は、次のように書き添えられます。</p>
-          <dl>
-            <dt>Given</dt>
-            <dd>検索に10件が一致し、画面には最初の3件が見えている。</dd>
-            <dt>When</dt>
-            <dd>利用者が一覧で <code>e</code> キーを押す。</dd>
-            <dt>Then</dt>
-            <dd>画面外の7件を含む10件が、一覧と同じ順序で CSV に保存される。</dd>
-          </dl>
-          <p>利用者と開発者がこの例をもとに話し合い、合意した動作を仕様とテストに使うことで、BDD の進め方を取り入れられます。</p>
-        </details>
-      </section>
-
-      <section id="workflow">
-        <h2>2. Codex に次の Issue を選んでもらう</h2>
-        <p><a href="#setup">初回設定</a>を済ませたら、対象のリポジトリを Codex で開き、次の一行を入力します。</p>
-        <pre><code>$orvex:issue-workflow</code></pre>
-        <p>Orvex は <code>gh-issues-triage next</code> を実行します。gh-issues-triage は未解決の Issue
-          を新しい順に最大100件調べ、仕様の整理を始められるもの（<code>Ready: Yes</code>）の中から、重要度が最も高い1件を選びます。</p>
-        <p>今回選ばれたのは Issue #86「エクスポート機能の追加」です。Orvex はローカルに <code>feat/issue-86</code> ブランチを作成しました。開発者が Issue の本文を Codex
-          に貼り付けたり、ブランチ名を指定したりする必要はありません。</p>
-        <figure>
-          <a href="images/issue-86-selection.png">
-            <img src="images/issue-86-selection.png" width="2870" height="1752" loading="lazy"
-              alt="Codex が Issue #86 を取得し、feat/issue-86 ブランチを作成した画面。原寸で開く">
-          </a>
-          <figcaption>スキルの呼び出しから Issue の取得、ブランチの作成まで。各画像は選択すると原寸で開きます。</figcaption>
-        </figure>
-        <details>
-          <summary>内部で実行するコマンドと返り値の例（抜粋）</summary>
-          <p><code>owner/repo</code> は GitHub のユーザ名または組織名と、リポジトリ名を表します。</p>
-          <pre><code>~/.cargo/bin/gh-issues-triage next owner/repo --format json</code></pre>
-          <pre><code>{
-  "repository": "tkumata/gh-issues-triage",
-  "number": 86,
-  "title": "エクスポート機能の追加",
-  "body": "検索結果に表示された Issue だけを CSV に保存したいです。",
-  "readiness": "Yes",
-  "branch_name": "feat/issue-86"
-}</code></pre>
-          <p>候補がなければ <code>null</code> が返り、処理は終了します。</p>
-        </details>
-      </section>
-
-      <section id="plan">
-        <h2>3. 要望を仕様と実装計画にまとめる</h2>
-        <p>Orvex が Issue のタイトルと本文を <code>$orvex:braindump-docs</code> に渡すと、Codex が仕様を整理します。今回は、保存する範囲や操作方法について Codex
-          が候補を出し、TypeSafe AI Jev が案を選びました。</p>
-        <blockquote>
-          <strong>Issue #86 で決まった動作</strong>
-          <p>リポジトリの一覧で検索を確定し、<code>e</code> キーを押すと、<strong>画面外の行も含めて、検索に一致した全件</strong>を一覧と同じ順序で保存します。検索前、検索を解除した後、一致する
-            Issue がない場合は、ファイルを作成しません。</p>
-        </blockquote>
-        <p>CSV の列はリポジトリ名、Issue 番号、タイトルの3つです。本文は含めません。ファイル名にはミリ秒単位の Unix 時刻を使い、作業ディレクトリに
-          <code>issues-&lt;時刻&gt;.csv</code> として保存します。</p>
-        <p>Codex は実装計画（Active Plan）を「CSV の保存」と「一覧からの操作」の2つのタスクに分けました。前者では保存する行の順序や同名ファイルの保護を、後者では検索語を入力中に <code>e</code>
-          を押しても保存が始まらないことなどを確認します。</p>
-        <figure>
-          <a href="images/issue-86-implementation-plan.png">
-            <img src="images/issue-86-implementation-plan.png" width="2870" height="1752" loading="lazy"
-              alt="Issue #86 の実装計画に記載された保存仕様と2つのタスク。原寸で開く">
-          </a>
-          <figcaption>Issue #86 の実装計画。各タスクに受け入れ条件と検証方法を記載しています。</figcaption>
-        </figure>
-      </section>
-
-      <section id="implementation">
-        <h2>4. 計画の承認から実装、検証まで</h2>
-        <p>手順2の <code>Ready: Yes</code> は、仕様の整理に必要な情報がそろったという判定です。実装に進む前に、TypeSafe AI Jev が実装計画の妥当性を評価します。</p>
-        <p>Issue #86 の実装計画は、Jev の評価値（Noul）が <strong>0.87</strong> で承認されました。Codex はそのまま同じセッションで実装に進みました。</p>
-        <figure>
-          <a href="images/issue-86-jev-approval.png">
-            <img src="images/issue-86-jev-approval.png" width="2870" height="1752" loading="lazy"
-              alt="Codex が Jev の評価値 0.87 と承認された保存範囲を報告した画面。原寸で開く">
-          </a>
-          <figcaption>Jev が計画を承認。画面外の検索結果も保存する仕様が確認できます。</figcaption>
-        </figure>
-
-        <h3>実装後に確認できたこと</h3>
-        <p><code>make check</code> で<strong>92件のテストが成功し、失敗は0件</strong>でした。<code>git diff --check</code> と
-          <code>make build</code> も成功しました。</p>
-        <p>画面の <code>Blocked by hook</code> は、フックが作業の終了を止めて次の確認を促した箇所です。テストの後にビルドを、ビルドの後にコードレビューを促しています。Codex が
-          <code>src/main.rs</code> と <code>src/export.rs</code> をレビューした結果、修正が必要な指摘はありませんでした。</p>
-        <figure>
-          <a href="images/issue-86-verification-results.png">
-            <img src="images/issue-86-verification-results.png" width="2870" height="1752" loading="lazy"
-              alt="テスト92件の成功、ビルドの成功、コードレビューの結果を示す Codex の画面。原寸で開く">
-          </a>
-          <figcaption>テストからビルド、コードレビューまでの実行記録</figcaption>
-        </figure>
-        <p>この時点では、実機での対話操作と、通常のテスト対象から除外されている外部 API のテスト1件は未確認です。</p>
-        <details>
-          <summary>計画が承認されなかった場合</summary>
-          <p>Codex が計画を修正し、Jev が最大2回まで再評価します。承認を得られない場合や判定を取得できない場合は、実装に進まず停止します。</p>
-        </details>
-        <details>
-          <summary>環境別フックによるチェックと文書の監査</summary>
-          <p>環境別フックを導入すると、<code>PreToolUse</code> が危険なコマンドを実行前に止めます。<code>Stop</code>
-            は環境に応じてテストやリント、ビルドなどを実行します。失敗した場合、Codex は修正して再度確認します。</p>
-          <p>文書が増えたら、必要に応じて <code>$orvex:audit-docs</code> で内容を監査し、不要な記述を整理できます。</p>
-        </details>
-      </section>
-
-      <section id="benefits">
-        <h2>5. 何が便利になるのか</h2>
-        <p>Issue #86 の本文は一文でした。そこから「画面外の行も保存する」「検索を解除したら保存しない」という具体的な判断が、実装前に文書に残りました。</p>
-        <ul>
-          <li><strong>次の作業を選ぶ。</strong> 要望や不具合を GitHub Issues に集めておけば、仕様を整理できるものから重要な1件を選べます。</li>
-          <li><strong>完成の基準を共有する。</strong> 仕様書を読めば、開発者もレビュー担当者も、どの動作を確認すればよいか分かります。</li>
-          <li><strong>中断した作業を引き継ぐ。</strong> 実装計画にタスクが残るので、別の人もどこから再開すればよいか確認できます。</li>
-        </ul>
-      </section>
-
-      <section id="setup">
-        <h2>自分のリポジトリで試す</h2>
-        <h3>1. gh-issues-triage を準備する</h3>
-        <p><a href="https://github.com/tkumata/gh-issues-triage/releases">配布バイナリ</a>を展開し、Orvex が参照する
-          <code>~/.cargo/bin/</code> に置いて PATH に追加します。</p>
-        <p><a href="https://github.com/tkumata/gh-issues-triage#readme">README</a> に従い、GitHub App の Device Flow
-          を有効にし、Issues の読み取り権限を設定します。環境変数 <code>GITHUB_CLIENT_ID</code> と <code>TYPESAFE_API_KEY</code> を設定します。</p>
-        <p>判定時には Issue の番号・タイトル・本文が Jev に送信されます。送信できる内容か確認してから、次のコマンドで初回認証を済ませます。<code>owner/repo</code>
-          は対象のリポジトリに置き換えてください。</p>
-        <pre><code>gh-issues-triage owner/repo</code></pre>
-
-        <h3>2. Codex CLI に Orvex を追加する</h3>
-        <pre><code>codex plugin marketplace add tkumata/AGENTS.md
-codex plugin add orvex@orvex</code></pre>
-        <p>グローバル AGENTS.md と環境別フックは、必要に応じて<a href="https://github.com/tkumata/AGENTS.md#readme">Orvex の README</a>
-          から個別に導入します。</p>
-
-        <h3>Rust 環境の場合（任意）</h3>
-        <p>Rust のプロジェクトでは、リンタや Codex Hooks を設定できます。次のコマンドで Rust 用プラグインを追加します。</p>
-        <pre><code>codex plugin add orvex-hooks-rust@orvex</code></pre>
-        <p>対象のプロジェクトで新しい Codex セッションを開き、<code>$orvex-hooks-rust:setup</code> を入力します。配置後はセッションを開き直し、<code>/hooks</code>
-          で設定を確認します。</p>
-      </section>
-    </article>
-  </main>
-
-  <footer class="wrap">
-    GitHub で見る　<a href="https://github.com/tkumata/AGENTS.md">Orvex</a> ·
-    <a href="https://github.com/tkumata/gh-issues-triage">gh-issues-triage</a>
-  </footer>
+    <main>
+        <div class="section-label" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+                <rect width="8" height="8" rx="2" />
+                <rect x="10" width="8" height="8" rx="2" />
+                <rect y="10" width="8" height="8" rx="2" />
+                <rect x="10" y="10" width="8" height="8" rx="2" />
+            </svg>
+            USE CASES
+        </div>
+        <h1>活用事例集</h1>
+        <nav aria-label="活用事例の目次">
+            <a class="card" href="./orvex-gh-issues-triage/index.html">
+                <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6"
+                    aria-hidden="true">
+                    <path d="M7 9v14m0-3c0-8 17-1 17-11" />
+                    <circle cx="7" cy="6" r="4" />
+                    <circle cx="7" cy="26" r="4" />
+                    <circle cx="24" cy="6" r="4" />
+                </svg>
+                <span>Orvex × gh-issues-triage</span>
+                <h2>GitHub Issues に要望を書いて Codex が実装するまで</h2>
+                <p>CSV 出力の要望を例に、Codex が仕様を整理し、実装とテストを進める流れを紹介します。</p>
+            </a>
+            <div class="coming-soon" lang="en">
+                <span aria-hidden="true">+</span>
+                Coming Soon
+            </div>
+        </nav>
+    </main>
 </body>
 
 </html>
