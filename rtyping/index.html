@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="rtyping の Stats でよく打ち間違える文字が分かります。Practice Mode では、正しく打てるまで同じ文字を練習できます。API キーは不要です。">
+  <title>苦手なキーに絞ったタイピング練習 | rtyping</title>
+  <link rel="stylesheet" href="../article.css">
+</head>
+
+<body>
+  <header>
+    <nav class="wrap projects" aria-label="関連リンク">
+      <a href="../index.html">活用事例・活用方法</a>
+      <span aria-hidden="true">/</span>
+      <a href="https://github.com/tkumata/rtyping">rtyping</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <p class="category">学習ツールの活用事例</p>
+      <h1>苦手なキーに絞ったタイピング練習</h1>
+      <ul class="tags">
+        <li>#タイピング</li>
+        <li>#ターミナル</li>
+      </ul>
+
+      <p><a href="https://github.com/tkumata/rtyping#readme">rtyping</a>
+        はターミナルで動くタイピングゲームです。一般的なタイピングゲームと同様に、タイピング速度、正確性の記録ができます。加えて、どのキーを typo したかも記録するので、あとから見返すこともできます。</p>
+
+      <section>
+        <h2>通常プレイでの速度と正確性</h2>
+        <p>メニューから Play with Local Generation を選びます。通常プレイも Practice Mode も、パソコン上で文章を生成できます。API キーは不要です。</p>
+        <p>プレイが終わったら、結果画面の WPM と Accuracy を控えます。</p>
+        <ul>
+          <li>WPM は入力の速さです。正しく打てた5文字を1語と数え、1分あたりの語数で表します。</li>
+          <li>Accuracy は入力の正確性です。打った文字のうち、正しく打てた文字の割合を示します。</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Stats に表示される文字</h2>
+        <p>結果画面で Enter キーを押すとメニューに戻ります。Stats の Frequent Misses には、過去の通常プレイで打ち間違えた文字が、ミスの多い順に最大5つ並びます。</p>
+        <p>ここに表示されるのは、本来打つはずだった文字です。たとえば <code>world</code> の <code>r</code> を <code>t</code> と打ち間違えると、<code>r</code>
+          のミスが1回増えます。</p>
+      </section>
+
+      <section>
+        <h2>Practice Mode での練習</h2>
+        <p>Practice Mode では Stats に反映されません。また、通常プレイでは、打ち間違えても次の文字に進みますが、Practice Mode
+          では、正しいキーを押すまで同じ文字を打ち直せます。時間制限はありません。</p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <a href="../index.html">活用事例・活用方法に戻る</a> · <a href="https://github.com/tkumata/rtyping">GitHub で見る</a>
+  </footer>
+</body>
+
+</html>
